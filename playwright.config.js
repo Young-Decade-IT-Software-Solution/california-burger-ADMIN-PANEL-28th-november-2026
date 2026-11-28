@@ -19,7 +19,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 720 },
   },
   webServer: {
-    command: 'npm run preview -- --port 4173 --host 127.0.0.1',
+    command: 'npm.cmd run preview -- --port 4173 --host 127.0.0.1',
     port: 4173,
     reuseExistingServer: true,
     timeout: 30000,

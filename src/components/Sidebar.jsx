@@ -1,8 +1,7 @@
 import React from 'react';
 import {
   LayoutDashboard, UtensilsCrossed, Store, UsersRound, MessageSquareWarning,
-  Star, ShoppingBag, Award, Shirt, Gamepad2, Ticket, Bell,
-  FileSpreadsheet, Settings, LogOut, CheckSquare, ShieldCheck
+  Star, ShoppingBag, Award, Shirt, Gamepad2, Settings, LogOut, Globe
 } from 'lucide-react';
 
 const navItems = [
@@ -17,17 +16,16 @@ const navItems = [
   { id: 'loyalty', label: 'Loyalty & Rewards', icon: Award },
   { id: 'merchandise', label: 'Merchandise Store', icon: Shirt },
   { id: 'games', label: 'Interactive Games', icon: Gamepad2 },
-  { id: 'vouchers', label: 'Vouchers & Offers', icon: Ticket },
-  { id: 'notifications', label: 'Push Notifications', icon: Bell },
-  { id: 'content', label: 'Bilingual Content (EN/AR)', icon: CheckSquare },
-  { id: 'reports', label: 'Reports & ZATCA Tax', icon: FileSpreadsheet },
-  { id: 'admin_roles', label: 'Admin Roles & Staff', icon: ShieldCheck },
+  { id: 'content', label: 'Bilingual Content (EN/AR)', icon: Globe },
   { id: 'settings', label: 'Application Settings', icon: Settings },
 ];
 
-export default function Sidebar({ activeTab, setActiveTab }) {
+export default function Sidebar({ activeTab, setActiveTab, onLogout, adminUser }) {
+  const adminEmail = adminUser?.email || 'dev@youngdecade.com';
+  const adminName = adminUser?.name || 'Super Administrator';
+
   return (
-    <aside className="w-64 bg-[#141417] border-r border-[#26262c] flex flex-col h-screen select-none">
+    <aside className="w-64 bg-[#141417] border-r border-[#26262c] flex flex-col h-screen select-none shrink-0">
       {/* Brand Logo Header */}
       <div className="p-5 border-b border-[#26262c] flex items-center gap-3">
         <div className="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-brand-red/30">
@@ -69,7 +67,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
               )}
               {item.badgeAlert && (
                 <span className="bg-brand-red/20 text-brand-red text-[10px] font-bold px-1.5 py-0.5 rounded-full border border-brand-red/30">
-                  2 New
+                  New
                 </span>
               )}
             </button>
@@ -77,19 +75,24 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         })}
       </div>
 
-      {/* Footer Profile */}
+      {/* Footer Profile & Logout */}
       <div className="p-4 border-t border-[#26262c] bg-[#111114]">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-full bg-brand-amber text-black font-bold flex items-center justify-center text-xs">
+          <div className="flex items-center gap-2.5 min-w-0 pr-2">
+            <div className="w-8 h-8 rounded-full bg-brand-amber text-black font-bold flex items-center justify-center text-xs shrink-0">
               SA
             </div>
-            <div>
-              <p className="text-xs font-semibold text-white">Super Admin</p>
-              <p className="text-[10px] text-gray-400">admin@californiaburger.sa</p>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-white truncate">{adminName}</p>
+              <p className="text-[10px] text-gray-400 truncate" title={adminEmail}>{adminEmail}</p>
             </div>
           </div>
-          <button className="text-gray-500 hover:text-red-400 transition" title="Sign Out">
+          <button
+            onClick={onLogout}
+            className="text-gray-500 hover:text-red-400 p-1.5 rounded-lg hover:bg-[#1f1f26] transition shrink-0"
+            title="Sign Out"
+            aria-label="Sign Out"
+          >
             <LogOut size={16} />
           </button>
         </div>

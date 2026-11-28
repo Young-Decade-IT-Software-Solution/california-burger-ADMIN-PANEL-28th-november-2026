@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { api } from '../services/api';
-import { Settings, Save } from 'lucide-react';
+import { Settings, Save, CheckCircle } from 'lucide-react';
 
 export default function SettingsPage() {
   const [settings, setSettings] = useState({
     companyNameEn: 'The California Burger LLC',
     companyNameAr: 'شركة ذا كاليفورنيا برجر ذ.م.م',
-    vatNumber: '300000000000003',
-    standardVatRate: 0.15,
     defaultCurrency: 'SAR',
     standardDeliveryFee: 15,
     supportPhone: '+966920000123',
@@ -31,7 +29,7 @@ export default function SettingsPage() {
     <div className="p-6 space-y-6">
       <div>
         <h2 className="text-xl font-heading font-bold text-white">Application Settings (Saudi Arabia)</h2>
-        <p className="text-xs text-gray-400">Configure regulatory tax rates, currency, ZATCA e-invoicing information and customer support</p>
+        <p className="text-xs text-gray-400">Configure restaurant legal profile, currency, delivery parameters and customer care contact details</p>
       </div>
 
       <div className="bg-[#18181c] border border-[#2a2a32] rounded-2xl p-6 max-w-2xl shadow-lg">
@@ -52,66 +50,67 @@ export default function SettingsPage() {
                 type="text"
                 value={settings.companyNameAr}
                 onChange={e => setSettings({...settings, companyNameAr: e.target.value})}
-                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red"
+                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red font-sans text-right"
+                dir="rtl"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-gray-300 block mb-1">ZATCA VAT Registration Number</label>
-              <input
-                type="text"
-                value={settings.vatNumber}
-                onChange={e => setSettings({...settings, vatNumber: e.target.value})}
-                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-brand-gold font-mono focus:outline-none focus:border-brand-red"
-              />
-            </div>
-            <div>
-              <label className="text-gray-300 block mb-1">Standard VAT Rate (Saudi Arabia)</label>
-              <input
-                type="number"
-                step="0.01"
-                value={settings.standardVatRate}
-                onChange={e => setSettings({...settings, standardVatRate: parseFloat(e.target.value)})}
-                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="text-gray-300 block mb-1">Default Market Currency</label>
-              <input
-                type="text"
-                value={settings.defaultCurrency}
-                readOnly
-                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-gray-400 font-bold"
-              />
-            </div>
             <div>
               <label className="text-gray-300 block mb-1">Standard Delivery Fee (SAR)</label>
               <input
                 type="number"
                 value={settings.standardDeliveryFee}
-                onChange={e => setSettings({...settings, standardDeliveryFee: parseFloat(e.target.value)})}
+                onChange={e => setSettings({...settings, standardDeliveryFee: Number(e.target.value)})}
                 className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red"
+              />
+            </div>
+            <div>
+              <label className="text-gray-300 block mb-1">Default Currency</label>
+              <input
+                type="text"
+                value={settings.defaultCurrency}
+                disabled
+                className="w-full bg-[#18181f] border border-[#2a2a32] p-2.5 rounded-xl text-gray-400 cursor-not-allowed"
               />
             </div>
           </div>
 
-          <button
-            type="submit"
-            className="w-full bg-brand-red text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 shadow hover:bg-brand-darkRed transition text-sm"
-          >
-            <Save size={16} /> Save Application Configuration
-          </button>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="text-gray-300 block mb-1">Customer Care Phone</label>
+              <input
+                type="text"
+                value={settings.supportPhone}
+                onChange={e => setSettings({...settings, supportPhone: e.target.value})}
+                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red font-mono"
+              />
+            </div>
+            <div>
+              <label className="text-gray-300 block mb-1">Customer Care Email</label>
+              <input
+                type="email"
+                value={settings.supportEmail}
+                onChange={e => setSettings({...settings, supportEmail: e.target.value})}
+                className="w-full bg-[#121215] border border-[#2a2a32] p-2.5 rounded-xl text-white focus:outline-none focus:border-brand-red font-mono"
+              />
+            </div>
+          </div>
 
-          {saved && (
-            <p className="text-emerald-400 text-center font-bold">
-              ✓ Application configuration updated successfully!
-            </p>
-          )}
+          <div className="pt-4 flex items-center justify-between border-t border-[#26262e]">
+            {saved && (
+              <span className="text-emerald-400 flex items-center gap-1.5 text-xs font-semibold">
+                <CheckCircle size={14} /> Settings updated successfully
+              </span>
+            )}
+            <button
+              type="submit"
+              className="ml-auto bg-brand-red hover:bg-brand-darkRed text-white font-bold py-2 px-5 rounded-xl flex items-center gap-1.5 transition text-xs shadow-lg shadow-brand-red/20"
+            >
+              <Save size={14} /> Save Settings
+            </button>
+          </div>
         </form>
       </div>
     </div>
