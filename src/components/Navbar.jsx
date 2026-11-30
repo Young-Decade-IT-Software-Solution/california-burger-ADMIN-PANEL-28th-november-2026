@@ -5,6 +5,11 @@ export default function Navbar({ title }) {
   return (
     <header className="h-16 bg-[#141417] border-b border-[#26262c] px-6 flex items-center justify-between">
       <div className="flex items-center gap-4">
+        <img
+          src="/california-burger-logo.png"
+          alt="The California Burger"
+          className="h-8 w-auto rounded-md bg-white px-1.5 py-0.5 object-contain md:hidden"
+        />
         <h2 className="font-heading font-bold text-xl text-white capitalize">{title}</h2>
         <span className="bg-[#24242c] text-brand-gold text-xs font-semibold px-2.5 py-1 rounded-md border border-[#33333e]">
           SAR (ريال)

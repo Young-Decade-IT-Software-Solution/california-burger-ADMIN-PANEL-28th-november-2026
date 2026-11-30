@@ -37,8 +37,12 @@ export default function LoginPage({ onLoginSuccess }) {
       <div className="w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <div className="inline-flex w-16 h-16 rounded-2xl bg-brand-red items-center justify-center text-3xl shadow-xl shadow-brand-red/30 mb-4 animate-fade-in">
-            🍔
+          <div className="inline-flex rounded-2xl bg-white p-2.5 shadow-xl shadow-black/40 mb-4 animate-fade-in">
+            <img
+              src="/california-burger-logo.png"
+              alt="The California Burger"
+              className="h-16 w-auto object-contain"
+            />
           </div>
           <h1 className="font-heading font-extrabold text-2xl text-white tracking-tight">
             THE CALIFORNIA BURGER

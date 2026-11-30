@@ -28,10 +28,14 @@ export default function Sidebar({ activeTab, setActiveTab, onLogout, adminUser }
     <aside className="w-64 bg-[#141417] border-r border-[#26262c] flex flex-col h-screen select-none shrink-0">
       {/* Brand Logo Header */}
       <div className="p-5 border-b border-[#26262c] flex items-center gap-3">
-        <div className="w-10 h-10 rounded-xl bg-brand-red flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-brand-red/30">
-          🍔
+        <div className="rounded-xl bg-white px-2 py-1.5 shadow-lg shadow-black/30 shrink-0">
+          <img
+            src="/california-burger-logo.png"
+            alt="The California Burger"
+            className="h-8 w-auto object-contain"
+          />
         </div>
-        <div>
+        <div className="min-w-0">
           <h1 className="font-heading font-extrabold text-base tracking-tight text-white">
             THE CALIFORNIA BURGER
           </h1>
