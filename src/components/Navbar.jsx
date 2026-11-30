@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bell, Search, Globe, ShieldCheck } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 
 export default function Navbar({ title }) {
   return (
@@ -7,7 +7,7 @@ export default function Navbar({ title }) {
       <div className="flex items-center gap-4">
         <h2 className="font-heading font-bold text-xl text-white capitalize">{title}</h2>
         <span className="bg-[#24242c] text-brand-gold text-xs font-semibold px-2.5 py-1 rounded-md border border-[#33333e]">
-          SAR (ريال) • 15% VAT Standard
+          SAR (ريال)
         </span>
       </div>
 
@@ -20,12 +20,6 @@ export default function Navbar({ title }) {
             placeholder="Search orders, tickets, items..."
             className="bg-[#1c1c22] border border-[#2b2b35] text-xs text-white pl-9 pr-4 py-2 rounded-xl w-64 focus:outline-none focus:border-brand-red placeholder-gray-500"
           />
-        </div>
-
-        {/* ZATCA Phase Compliance Badge */}
-        <div className="flex items-center gap-1.5 text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1.5 rounded-xl border border-emerald-500/20">
-          <ShieldCheck size={16} />
-          <span className="font-semibold">ZATCA Compliant</span>
         </div>
 
         {/* Notification Bell */}
